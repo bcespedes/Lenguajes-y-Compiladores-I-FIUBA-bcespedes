@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: rubocop
+        name: RuboCop
+        entry: /usr/lib/ruby/gems/3.2.0/gems/bundler-2.4.19/libexec/bundle exec rubocop --except Layout
+        language: system
+        types: [ruby]
+        pass_filenames: false
+
+      - id: ruby-tests
+        name: Ruby Tests
+        entry: ruby test/scanner_test.rb
+        language: system
+        pass_filenames: false

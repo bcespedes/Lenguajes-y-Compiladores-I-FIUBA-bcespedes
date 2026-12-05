@@ -1,0 +1,50 @@
+# frozen_string_literal: true
+
+require:
+  - rubocop-minitest
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.2
+  Exclude:
+    - 'vendor/**/*'
+
+# ── Style ────────────────────────────────────────────────────────────────────
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+Style/Documentation:
+  Enabled: false
+
+# ── Layout ───────────────────────────────────────────────────────────────────
+
+Layout/LineLength:
+  Max: 120
+
+# ── Metrics ──────────────────────────────────────────────────────────────────
+# Scanners and parsers have inherently long case/when dispatch methods.
+# These limits are relaxed to accommodate that pattern.
+
+Metrics/ClassLength:
+  Max: 300
+
+Metrics/MethodLength:
+  Max: 70
+
+Metrics/AbcSize:
+  Max: 50
+
+Metrics/CyclomaticComplexity:
+  Max: 30
+
+Metrics/PerceivedComplexity:
+  Max: 20
+
+# ── Naming ───────────────────────────────────────────────────────────────────
+
+Naming/PredicatePrefix:
+  Enabled: true
